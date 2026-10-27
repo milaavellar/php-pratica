@@ -6,15 +6,12 @@ namespace Modelo\Conta;
 
 class ContaPoupanca extends Conta
 {
-    public function saca(float$valorASacar): void
-    {
-        $tarifasaque = $valorASacar * 0.03;
-        $valorSaque = $valorASacar + $tarifasaque;
-        if ($valorSaque > $this->saldo) {
-            echo "Saldo indisponível";
-            return;
+  
+    
+        protected function percentualTarifa(): float
+        {
+            return 0.03;    
         }
 
-        $this->saldo -= $valorSaque;
+        
     }
-}
