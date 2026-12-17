@@ -6,7 +6,9 @@ use Modelo\Pessoa;
 use Modelo\CPF;
 use Modelo\Endereco;
 
-class Titular extends Pessoa
+use Modelo\Autenticavel;
+
+class Titular extends Pessoa implements Autenticavel
 {
     private $endereco;
 
@@ -20,4 +22,11 @@ class Titular extends Pessoa
     {
         return $this->endereco;
     }
+
+    public function podeAutenticar(string $senha): bool
+    {
+        return $senha === 'abcd';
+    }
+
+
 }

@@ -1,11 +1,11 @@
+ <?php
 
+namespace Modelo\Conta;
 
-    <?php       
-
-    class ContaCorrente extends Conta
+class ContaCorrente extends Conta
+{
+    protected function percentualTarifa(): float
     {
-        protected function percentualTarifa(): float
-        {
-            return 0.05;    
-        }
+        return 0.05;
     }
+}
